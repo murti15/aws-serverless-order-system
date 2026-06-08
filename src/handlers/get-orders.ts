@@ -4,11 +4,13 @@ import {
 } from "aws-lambda";
 
 import { OrderService } from "../services/order-service";
+import { MockOrderRepository } from "../repositories/mock-order-repository";
 
-const orderService = new OrderService();
+const orderService = new OrderService(
+  new MockOrderRepository()
+);
 
 export const handler = async (
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _event: APIGatewayProxyEvent
 ): Promise<APIGatewayProxyResult> => {
   const orders = await orderService.getOrders();

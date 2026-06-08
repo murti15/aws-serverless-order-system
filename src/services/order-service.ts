@@ -1,11 +1,12 @@
 import { randomUUID } from "crypto";
 
 import { Order } from "../models/order";
-import { OrderRepository } from "../repositories/order-repository";
+import { IOrderRepository } from "../repositories/interfaces/order-repository.interface";
 
 export class OrderService {
-  private readonly repository =
-    new OrderRepository();
+  constructor(
+    private readonly repository: IOrderRepository
+  ) {}
 
   async createOrder(
     customerName: string,
@@ -15,9 +16,7 @@ export class OrderService {
       orderId: randomUUID(),
       customerName,
       amount,
-
       status: "CREATED",
-
       createdAt: new Date().toISOString(),
     };
 

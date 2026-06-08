@@ -3,10 +3,13 @@ import {
   APIGatewayProxyResult,
 } from "aws-lambda";
 
-import { CreateOrderRequest } from "../models/create-order-request";
 import { OrderService } from "../services/order-service";
+import { MockOrderRepository } from "../repositories/mock-order-repository";
+import { CreateOrderRequest } from "../models/create-order-request";
 
-const orderService = new OrderService();
+const orderService = new OrderService(
+  new MockOrderRepository()
+);
 
 export const handler = async (
   event: APIGatewayProxyEvent
