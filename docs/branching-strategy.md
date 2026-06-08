@@ -28,4 +28,36 @@ develop
   ↓
 qa
   ↓
+main  
+
+# Branch Strategy
+
+feature/*
+      ↓
+
+develop
+      ↓
+
+qa
+      ↓
+
 main
+
+## Release Flow
+
+Developer
+   ↓
+
+Feature Branch
+   ↓
+
+Pull Request
+   ↓
+
+Develop
+   ↓
+
+QA
+   ↓
+
+Main
