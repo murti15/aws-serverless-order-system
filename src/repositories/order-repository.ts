@@ -1,21 +1,16 @@
 import { Order } from "../models/order";
+import { DatabaseClient } from "../utils/database-client";
 
 export class OrderRepository {
-  private readonly orders: Order[] = [];
+  private readonly db = new DatabaseClient();
 
   async create(order: Order): Promise<Order> {
-    this.orders.push(order);
+    await this.db.put(order);
 
     return order;
   }
 
-  async getById(orderId: string): Promise<Order | undefined> {
-    return this.orders.find(
-      (order) => order.orderId === orderId
-    );
-  }
-
   async getAll(): Promise<Order[]> {
-    return this.orders;
+    return this.db.scan<Order>();
   }
 }
