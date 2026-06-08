@@ -1,9 +1,15 @@
+import { OrderService } from "../services/order-service";
+
+const orderService = new OrderService();
+
 export const handler = async () => {
+  const order = await orderService.createOrder(
+    "Murti Singh",
+    100
+  );
+
   return {
-    statusCode: 200,
-    body: JSON.stringify({
-      success: true,
-      message: "Order created successfully"
-    })
+    statusCode: 201,
+    body: JSON.stringify(order),
   };
 };
