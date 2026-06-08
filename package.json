@@ -1,0 +1,29 @@
+{
+  "name": "aws-serverless-order-system",
+  "version": "1.0.0",
+  "description": "Production-ready serverless backend using AWS Lambda, DynamoDB, SNS, TypeScript, Docker, Kubernetes and GitHub Actions",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "jest"
+  },
+  "keywords": [
+    "aws",
+    "lambda",
+    "dynamodb",
+    "serverless",
+    "typescript"
+  ],
+  "author": "Murti Singh",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
